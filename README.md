@@ -1,4 +1,4 @@
-\# Google's Minesweeper in Rust
+# Google's Minesweeper in Rust
 
 I try to learn Rust and FP in Rust trying to remake the Minesweeper game on Google.com
 
