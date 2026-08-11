@@ -38,17 +38,13 @@ struct GameState {
     status: GameStatus,
 }
 
-fn scatter_mines(size: usize, mines: usize) -> HashSet<Coord> {
-    let mut all: Vec<Coord> = (0..size)
+// Generate random coords from size x size board
+fn random_coords(size: usize, mines: usize) -> Vec<Coord> {
+    let mut rng = rand::rng();
+    (0..size)
         .map(|y| (0..size).map(move |x| (x, y)))
         .flatten()
-        .collect();
-
-    let mut rng = rand::rng();
-    all.shuffle(&mut rng);
-
-
-
+        .sample(&mut rng, mines)
 }
 
 impl Board {
