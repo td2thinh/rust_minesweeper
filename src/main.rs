@@ -48,8 +48,8 @@ fn random_coords(size: usize, mines: usize) -> Vec<Coord> {
 }
 
 impl Board {
-    fn new(size: usize, mines: usize) -> Board {
-        Board()
+    fn idx(&self, (x, y): Coord) -> Option<usize> {
+        (x < self.size && y < self.size).then(|| y * self.size + x)
     }
 }
 
