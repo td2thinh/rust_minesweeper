@@ -42,8 +42,7 @@ struct GameState {
 fn random_coords(size: usize, mines: usize) -> Vec<Coord> {
     let mut rng = rand::rng();
     (0..size)
-        .map(|y| (0..size).map(move |x| (x, y)))
-        .flatten()
+        .flat_map(|y| (0..size).map(move |x| (x, y)))
         .sample(&mut rng, mines)
 }
 
