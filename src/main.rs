@@ -1,37 +1,35 @@
-use std::collections::HashMap;
-use std::collections::HashSet;
-use std::io::Stdin;
-
 use rand::seq::IteratorRandom;
 
 type Coord = (usize, usize);
 
+#[derive(Clone, Copy, Debug, PartialEq)]
 enum TileState {
     Unmined(u8),
     Mined,
 }
+#[derive(Clone, Copy, Debug, PartialEq)]
 enum TileDisplay {
     Hidden,
     Revealed,
     Flagged,
 }
-
+#[derive(Clone, Copy, Debug, PartialEq)]
 struct Tile {
     state: TileState,
     display: TileDisplay,
 }
-
+#[derive(Clone, Copy, Debug, PartialEq)]
 struct Board {
     tiles: Vec<Tile>,
     size: usize,
 }
-
+#[derive(Clone, Copy, Debug, PartialEq)]
 enum GameStatus {
     Playing,
     Won,
     Lost,
 }
-
+#[derive(Clone, Copy, Debug, PartialEq)]
 struct GameState {
     board: Board,
     mines: usize,
